@@ -1,14 +1,16 @@
 # ── Identity ──
-tagline: "Your Mind is an Open Book"
 author: "Craig Reeder"
+first_name: "Craig"
+last_name: "Reeder"
 
 # ── Header ──
-header_subtitle: "Mentalist & Illusionist"
+header_subtitle: "Mentalism & Psychological Illusion"
 nav_cta: "Book Craig"
+hero_line: "Available for Corporate Events and Private Parties"
 
 # ── Footer ──
-footer_description: "Mentalist & Illusionist. Crafting extraordinary moments at the intersection of psychology, performance, and mystery."
-footer_availability: "Available for corporate events, private parties, & stage shows."
+footer_description: "Mentalism & Psychological Illusion. Crafting extraordinary moments at the intersection of psychology, performance, and mystery."
+footer_availability: "Available for corporate events, private parties, & parlour shows."
 footer_tagline: "The Art of Impossibility"
 footer_navigate_label: "Navigate"
 footer_inquiries_label: "Inquiries"

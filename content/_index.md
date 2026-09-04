@@ -1,5 +1,5 @@
 ---
-description: "Craig Reeder is a mentalist and illusionist performing worldwide. Extraordinary experiences for corporate events, stage shows, and private parties."
+description: "Craig Reeder performs mentalism and psychological illusion worldwide. Extraordinary experiences for corporate events, parlour shows, and private parties."
 intro_label: "The Experience"
 intro_heading: "Extraordinary experiences"
 intro_heading_em: "that stay with you"

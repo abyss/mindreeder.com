@@ -17,9 +17,9 @@ His corporate programme is modular and fully adaptable. Whether he joins your ev
 
 **Strolling Close-Up** — Craig circulates through your reception, networking session, or trade show floor, engaging guests in small groups with effects that are personal, surprising, and impossible to explain. Ideal for cocktail hours, exhibit halls, and any environment where guests are moving.
 
-**Parlour or Stage Show** — A formal performance for seated audiences, flexible in length from fifteen to forty-five minutes to suit your programme. Works well as an after-dinner closer, a conference centrepiece, or a general session opener.
+**Parlour Show** — A formal performance for seated audiences, flexible in length from fifteen to forty-five minutes to suit your programme. Works well as an after-dinner closer, a breakout-session highlight, or a general session opener.
 
-**Combination** — For longer events and conventions, Craig recommends strolling work during receptions or exhibit hours, followed by a stage set at a natural gathering point in the agenda.
+**Combination** — For longer events and conventions, Craig recommends strolling work during receptions or exhibit hours, followed by a parlour set at a natural gathering point in the agenda.
 
 **Convention & Trade Show** — Booth-based performance designed to draw foot traffic, hold attention, and create a memorable touchpoint for your brand. Craig performs in short, repeating sets that work for an ever-changing audience, with messaging woven naturally into the material.
 

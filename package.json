@@ -1,7 +1,7 @@
 {
-  "name": "victor-ashveil",
+  "name": "mindreeder",
   "version": "1.0.0",
-  "description": "Victor Ashveil — Master Mentalist & Illusionist website",
+  "description": "Craig Reeder — Mentalism & Psychological Illusion website",
   "private": true,
   "scripts": {
     "build": "hugo --minify",
