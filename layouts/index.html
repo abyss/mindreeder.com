@@ -1,7 +1,7 @@
 {{ define "main" }}
 
 <!-- ── HERO ── -->
-<section class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden" style="background: #0a0a0f;">
+<section class="relative min-h-screen pt-20 flex flex-col items-center justify-center overflow-hidden" style="background: #0a0a0f;">
   <div class="stars-bg"></div>
   <div class="hero-glow"></div>
 
@@ -11,11 +11,18 @@
 
   <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
     <!-- Main headline -->
-    <h1 class="font-cormorant font-light text-white mb-6 opacity-0 animate-fade-in"
-        style="font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.92; letter-spacing: -0.02em; animation-delay: 0.4s; animation-fill-mode: forwards;">
-      {{ hugo.Data.site.first_name }}<br>
-      <em class="text-shimmer not-italic" style="font-style: italic;">{{ hugo.Data.site.last_name }}</em>
+    {{ $performing := split hugo.Data.site.performing_name " " }}
+    <h1 class="hero-name mb-8 opacity-0 animate-fade-in" aria-label="{{ hugo.Data.site.first_name }} {{ hugo.Data.site.performing_name }} {{ hugo.Data.site.last_name }}" style="animation-delay: 0.4s; animation-fill-mode: forwards;">
+      <span class="text-gold-gradient">{{ hugo.Data.site.first_name }}</span>
+      <em class="hero-name-performing">
+        <span class="hero-name-the" data-reveal>{{ index $performing 0 }}</span>
+        {{ with delimit (after 1 $performing) " " }}
+        <span class="hero-name-mind" data-reveal="{{ delimit hugo.Data.site.reveal_guesses " " }}">{{ . }}</span>
+        {{ end }}
+      </em>
+      <span class="text-gold-gradient">{{ hugo.Data.site.last_name }}</span>
     </h1>
+    {{ partial "thought-reveal.html" }}
 
     <!-- Sub-line -->
     <p class="font-cormorant font-light italic text-white mb-10 opacity-0 animate-fade-in"

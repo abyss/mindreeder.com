@@ -1,0 +1,171 @@
+{{/* Scrambles each [data-reveal] word on load, then settles it one letter at a time. If the attribute
+     lists words, the letters form those first, changing one at a time. After that, a random
+     letter scrambles again for a moment every few seconds.
+     The HTML holds the finished words, so without JS or with reduced motion they show as is. */}}
+<script>
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // All in ms; pairs are a random range
+    const START = 600;                 // before the first letter lands
+    const MORPH = 220;                 // scramble before a letter lands in the next word
+    const HOLD = 250;                  // pause on each wrong word
+    const STEP = 250;                  // between letters settling, with no wrong words
+    const TICK = 110;                  // between guesses
+    const GLITCH_GAP = [3000, 5000];   // between glitches
+    const GLITCH_LENGTH = [600, 1100]; // how long a letter stays scrambled
+    const GLITCH_TICK = 70;            // between guesses during a glitch
+
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+    const between = ([min, max]) => min + Math.random() * (max - min);
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+    // Guess letters of about the same width, so they stay in their slots.
+    // No vowels, so the guesses cannot spell a rude word.
+    const pools = [[/[A-Z]/, 'BDHKLNPRSW'], [/[fijlrt]/, 'fjlrt'], [/./, 'bcdghknpsvxyz']];
+    // For a gap in a mostly formed word, where common letters would spell "Bald" and the like
+    const rarePools = [[/[A-Z]/, 'JQVXZ'], [/[fijlrt]/, 'fj'], [/./, 'jqvxz']];
+    const guess = ({ mark, letter }, from = pools) => {
+      const pool = from.find(([test]) => test.test(letter))[1];
+      mark.dataset.guess = pick(pool.replace(letter, '').replace(mark.dataset.guess, ''));
+    };
+    const span = (className, text = '') => Object.assign(document.createElement('span'), { className, textContent: text });
+
+    const makeSlot = (word, letter) => {
+      const slot = span('reveal-slot');
+      const real = span('reveal-letter', letter);
+      const mark = span('reveal-guess');
+      mark.setAttribute('aria-hidden', 'true');
+      slot.append(real, mark);
+      guess({ mark, letter });
+      return { word, slot, real, mark, letter };
+    };
+
+    const split = (word) => {
+      const slots = [...word.textContent].map((letter) => makeSlot(word, letter));
+      word.replaceChildren(...slots.map(({ slot }) => slot));
+      word.classList.add('is-revealing');
+      return slots;
+    };
+    const settle = ({ word, slot, real }) => {
+      // Give the letter its own part of the gradient that runs across the whole word
+      const x = slot.offsetLeft + real.offsetLeft;
+      const y = slot.offsetTop + real.offsetTop;
+      real.style.backgroundSize = `${word.offsetWidth}px ${word.offsetHeight}px`;
+      real.style.backgroundPosition = `${-x}px ${-y}px`;
+      slot.classList.add('is-known');
+    };
+
+    // Every other letter first, then the gaps, so the word is guessed rather than typed
+    const guessOrder = (slots) => [...slots.filter((_, i) => i % 2 === 0), ...slots.filter((_, i) => i % 2)];
+
+    const scrambleIn = async (slots) => {
+      const queue = guessOrder(slots);
+      const scramble = setInterval(() => queue.forEach((slot) => Math.random() < 0.6 && guess(slot)), TICK);
+      await wait(START);
+      while (queue.length) {
+        await wait(STEP);
+        settle(queue.shift());
+      }
+      clearInterval(scramble);
+    };
+
+    const morphIn = async (word, slots, wrongWords) => {
+      const text = slots.map(({ letter }) => letter).join('');
+      const em = parseFloat(getComputedStyle(word).fontSize);
+      const widthOf = (el) => `${el.getBoundingClientRect().width / em}em`;
+      const widthOfChar = (char) => {
+        const probe = span('', char);
+        probe.style.cssText = 'position:absolute;visibility:hidden';
+        word.append(probe);
+        const width = widthOf(probe);
+        probe.remove();
+        return width;
+      };
+
+      const box = span('reveal-morph');
+      box.setAttribute('aria-hidden', 'true');
+      const cells = slots.map(({ slot, letter }) => {
+        const mark = span('reveal-cell');
+        mark.style.width = widthOf(slot);
+        guess({ mark, letter });
+        return { mark, letter };
+      });
+      box.append(...cells.map(({ mark }) => mark));
+      word.append(box);
+      word.classList.add('is-morphing');
+
+      const isHeld = ({ mark }) => mark.classList.contains('is-held');
+      const guessCell = (cell) => guess(cell, cells.some(isHeld) ? rarePools : pools);
+      const scramble = setInterval(() => cells.filter((cell) => !isHeld(cell)).forEach(guessCell), TICK);
+      await wait(START);
+
+      for (const next of [...wrongWords, text]) {
+        const isFinal = next === text;
+        const widths = slots.map(({ slot }, i) => (isFinal ? widthOf(slot) : widthOfChar(next[i])));
+        // Letters that get narrower go first, so the word never swells into its neighbors
+        const growth = (i) => parseFloat(widths[i]) - parseFloat(cells[i].mark.style.width);
+        const order = [...cells.keys()].map((i) => [growth(i), i]).sort(([a], [b]) => a - b);
+        for (const [, i] of order) {
+          const cell = cells[i];
+          if (isHeld(cell) && cell.mark.dataset.guess === next[i]) continue;
+          cell.letter = next[i];
+          cell.mark.classList.remove('is-held');
+          guessCell(cell);
+          cell.mark.style.width = widths[i];
+          await wait(MORPH);
+          cell.mark.dataset.guess = next[i];
+          cell.mark.classList.add('is-held');
+          cells.filter((other) => !isHeld(other)).forEach(guessCell);
+        }
+        if (!isFinal) await wait(HOLD);
+      }
+      clearInterval(scramble);
+
+      // The right word: light it up
+      await wait(300);
+      for (const [i, slot] of slots.entries()) {
+        settle(slot);
+        cells[i].mark.classList.add('is-known');
+        await wait(90);
+      }
+    };
+
+    const reveal = async (word) => {
+      const text = word.textContent;
+      const slots = split(word);
+      const wrongWords = word.dataset.reveal.split(' ').filter((wrong) => wrong.length === text.length);
+      await (wrongWords.length ? morphIn(word, slots, wrongWords) : scrambleIn(slots));
+      await wait(700); // the last letter's fade
+      word.classList.remove('is-revealing', 'is-morphing');
+      word.textContent = text;
+    };
+
+    // Only the glitching letter gets a slot. Rebuilding the whole word would make it flicker.
+    const glitch = async (word) => {
+      const text = word.textContent;
+      const i = Math.floor(Math.random() * text.length);
+      const target = makeSlot(word, text[i]);
+      target.slot.classList.add('is-glitching');
+      word.replaceChildren(text.slice(0, i), target.slot, text.slice(i + 1));
+      const end = performance.now() + between(GLITCH_LENGTH);
+      while (performance.now() < end) {
+        await wait(GLITCH_TICK);
+        guess(target);
+      }
+      word.textContent = text;
+    };
+
+    (async () => {
+      const words = [...document.querySelectorAll('[data-reveal]')];
+      if (!words.length) return;
+      await Promise.all(words.map(reveal));
+      // One entry per letter, so every letter is equally likely
+      const chances = words.flatMap((word) => [...word.textContent].map(() => word));
+      for (;;) {
+        await wait(between(GLITCH_GAP));
+        if (!document.hidden) await glitch(pick(chances));
+      }
+    })();
+  })();
+</script>

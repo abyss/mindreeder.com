@@ -2,6 +2,10 @@
 author: "Craig Reeder"
 first_name: "Craig"
 last_name: "Reeder"
+performing_name: "The Mind"
+# Wrong guesses the letters form, in this order, before "Mind": "Craig The Palm Reeder", and so on.
+# Each needs as many letters as "Mind". Letters shared with the next word stay put.
+reveal_guesses: [Card, Aura, Palm]
 
 # ── Header ──
 header_subtitle: "Mentalism & Psychological Illusion"
