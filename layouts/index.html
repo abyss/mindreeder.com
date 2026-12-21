@@ -78,11 +78,10 @@
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {{ range first 3 (sort (.Site.GetPage "/shows").RegularPages "Params.weight") }}
-      <article class="card-dark p-8 reveal{{ if gt .Params.weight 1 }} reveal-delay-{{ sub .Params.weight 1 }}{{ end }}">
-        <div class="show-icon mb-6">{{ with .Params.icon }}{{ . }}{{ else }}✦{{ end }}</div>
-        <h3 class="font-cormorant text-2xl font-light text-white mb-3">{{ .Title }}</h3>
+      <article class="card-art p-8 reveal{{ if gt .Params.weight 1 }} reveal-delay-{{ sub .Params.weight 1 }}{{ end }}" style="--card-art: url('{{ partial "card-art-url.html" .Params.background }}')">
+        <h3 class="font-cormorant text-2xl font-light text-gold-light mb-3">{{ .Title }}</h3>
         {{ with .Description }}
-        <p class="font-inter text-sm text-mist leading-relaxed mb-6">{{ . }}</p>
+        <p class="font-inter text-sm text-mist-light leading-relaxed mb-6">{{ . }}</p>
         {{ end }}
         <a href="{{ .RelPermalink }}" class="btn-ghost text-xs">
           Learn more
@@ -140,12 +139,9 @@
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       {{ range $i, $p := hugo.Data.philosophy.items }}
-      <div class="text-center reveal{{ if gt $i 0 }} reveal-delay-{{ mul $i 2 }}{{ end }}">
-        <div class="w-14 h-14 flex items-center justify-center mx-auto mb-5" style="border: 1px solid rgba(212,160,23,0.2); background: rgba(74,29,150,0.15);">
-          <span style="font-size: 1.6rem;">{{ $p.icon }}</span>
-        </div>
-        <h3 class="font-cormorant text-xl font-light text-white mb-3">{{ $p.title }}</h3>
-        <p class="font-inter text-sm text-mist leading-relaxed">{{ $p.body }}</p>
+      <div class="card-art p-8 text-center reveal{{ if gt $i 0 }} reveal-delay-{{ mul $i 2 }}{{ end }}" style="--card-art: url('{{ partial "card-art-url.html" $p.background }}')">
+        <h3 class="font-cormorant text-xl font-light text-gold-light mb-3">{{ $p.title }}</h3>
+        <p class="font-inter text-sm text-mist-light leading-relaxed">{{ $p.body }}</p>
       </div>
       {{ end }}
     </div>

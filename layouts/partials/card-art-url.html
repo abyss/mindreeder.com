@@ -1,0 +1,2 @@
+{{- /* Resolves a card background path, falling back to the shared placeholder. */ -}}
+{{- return (. | default "/images/backgrounds/placeholder.svg" | relURL) -}}

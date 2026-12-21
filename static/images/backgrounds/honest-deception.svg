@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" aria-hidden="true">
+  <title>Honest Deception</title>
+  <desc>A golden spark sits between the curved folds of a gold and silver brain.</desc>
+  <g opacity="0.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25">
+    <g id="left" stroke="#D4A017">
+      <path d="M57 17
+      C57 5 41 2 35 13
+      C26 12 18 20 19 30
+      C10 33 6 44 10 52
+      C3 60 5 73 13 78
+      C11 88 18 97 28 98
+      C32 115 57 118 57 102
+      V88 C57 69 41 73 41 60 C41 47 57 50 57 32 V17Z"/>
+      <path d="M35 13 C32 18 33 23 36 26
+      M19 30 C28 26 35 33 33 42
+      M10 52 C14 47 21 46 27 50
+      M13 78 C15 69 22 68 28 68 C35 68 39 60 35 54
+      M28 98 C26 91 31 84 38 84
+      M18 59 C24 59 27 55 27 50 Q27 45 24 42
+      M57 30 C53 23 43 25 43 16
+      M57 92 C53 99 41 94 40 103
+      M33 36 C37 41 47 39 47 31
+      M23 68.4 C23 77 32 79 38 74
+      M43 88 C49 86 51 80 48 75"/>
+    </g>
+    <g id="right" stroke="#D3DAE9" transform="translate(120 0) scale(-1 1)">
+      <path d="M57 17
+      C57 5 41 2 35 13
+      C26 12 18 20 19 30
+      C10 33 6 44 10 52
+      C3 60 5 73 13 78
+      C11 88 18 97 28 98
+      C32 115 57 118 57 102
+      V88 C57 69 41 73 41 60 C41 47 57 50 57 32 V17Z"/>
+      <path d="M35 13 C32 18 33 23 36 26
+      M19 30 C28 26 35 33 33 42
+      M10 52 C14 47 21 46 27 50
+      M13 78 C15 69 22 68 28 68 C35 68 39 60 35 54
+      M28 98 C26 91 31 84 38 84
+      M18 59 C24 59 27 55 27 50 Q27 45 24 42
+      M57 30 C53 23 43 25 43 16
+      M57 92 C53 99 41 94 40 103
+      M33 36 C37 41 47 39 47 31
+      M23 68.4 C23 77 32 79 38 74
+      M43 88 C49 86 51 80 48 75"/>
+    </g>
+    <path id="spark" fill="#D4A017" opacity="0.5" d="M60 43 Q62 58 73 60 Q62 62 60 77 Q58 62 47 60 Q58 58 60 43Z"/>
+  </g>
+</svg>

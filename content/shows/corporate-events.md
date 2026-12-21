@@ -1,7 +1,7 @@
 ---
 title: "Corporate Events"
+background: "/images/backgrounds/corporate-events.svg"
 description: "Psychological spectacle that transforms conferences, launches, and award evenings into unforgettable experiences"
-icon: "🏢"
 duration: "1–4+ hours"
 audience_size: "20 – 500+"
 weight: 1

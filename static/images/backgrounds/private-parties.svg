@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" aria-hidden="true">
+  <title>Private Parties</title>
+  <desc>Gold and silver champagne coupes clink at a four-pointed spark.</desc>
+  <!-- Hides the glasses where the spark overlaps them -->
+  <mask id="behind-spark" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+    <rect width="120" height="120" fill="#fff"/>
+    <path fill="#000" d="M60 17 Q62 29 69 31 Q62 33 60 45 Q58 33 51 31 Q58 29 60 17Z"/>
+  </mask>
+  <g opacity="0.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25">
+    <g mask="url(#behind-spark)">
+    <g id="gold-coupe" stroke="#D4A017">
+      <path d="M10 19.75 L60 31 C55.063 48.275 47.094 55.675 35.25 56.95 Q27.688 57.875 26 65.375 Q27.688 57.875 21.25 53.8 C11.094 47.575 7.063 37.475 10 19.75Z"/>
+      <path d="M26 65.375 L18.8 97.375 C17.45 103.375 13 104.475 4.775 103.675 Q16.212 108.875 28.775 109.075 C21 106.275 17.45 103.375 18.8 97.375"/>
+      <path d="M9.078 31.246 C20.781 41.875 38.594 32.75 55.221 43.089"/>
+      <g fill="#D4A017" stroke="none">
+        <circle cx="20.725" cy="42.125" r="1.1"/>
+        <circle cx="24.656" cy="48" r="1.18"/>
+        <circle cx="31.922" cy="43.725" r="0.9"/>
+        <circle cx="37.078" cy="48.825" r="1.06"/>
+      </g>
+    </g>
+    <g id="silver-coupe" stroke="#D3DAE9" transform="translate(120 0) scale(-1 1)">
+      <path d="M10 19.75 L60 31 C55.063 48.275 47.094 55.675 35.25 56.95 Q27.688 57.875 26 65.375 Q27.688 57.875 21.25 53.8 C11.094 47.575 7.063 37.475 10 19.75Z"/>
+      <path d="M26 65.375 L18.8 97.375 C17.45 103.375 13 104.475 4.775 103.675 Q16.212 108.875 28.775 109.075 C21 106.275 17.45 103.375 18.8 97.375"/>
+      <path d="M9.078 31.246 C20.781 41.875 38.594 32.75 55.221 43.089"/>
+      <g fill="#D3DAE9" stroke="none">
+        <circle cx="20.725" cy="42.125" r="1.1"/>
+        <circle cx="24.656" cy="48" r="1.18"/>
+        <circle cx="31.922" cy="43.725" r="0.9"/>
+        <circle cx="37.078" cy="48.825" r="1.06"/>
+      </g>
+    </g>
+    </g>
+    <path id="spark" fill="#D4A017" opacity="0.5" d="M60 17 Q62 29 69 31 Q62 33 60 45 Q58 33 51 31 Q58 29 60 17Z"/>
+    <path stroke="#D4A017" d="M50 18 L45 12"/>
+    <path stroke="#D3DAE9" d="M70 18 L75 12"/>
+  </g>
+</svg>

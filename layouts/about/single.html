@@ -80,12 +80,9 @@
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       {{ range $i, $p := hugo.Data.philosophy.items }}
-      <div class="text-center reveal{{ if gt $i 0 }} reveal-delay-{{ mul $i 2 }}{{ end }}">
-        <div class="w-14 h-14 flex items-center justify-center mx-auto mb-5" style="border: 1px solid rgba(212,160,23,0.2); background: rgba(74,29,150,0.15);">
-          <span style="font-size: 1.6rem;">{{ $p.icon }}</span>
-        </div>
-        <h3 class="font-cormorant text-xl font-light text-white mb-3">{{ $p.title }}</h3>
-        <p class="font-inter text-sm text-mist leading-relaxed">{{ $p.body }}</p>
+      <div class="card-art p-8 text-center reveal{{ if gt $i 0 }} reveal-delay-{{ mul $i 2 }}{{ end }}" style="--card-art: url('{{ partial "card-art-url.html" $p.background }}')">
+        <h3 class="font-cormorant text-xl font-light text-gold-light mb-3">{{ $p.title }}</h3>
+        <p class="font-inter text-sm text-mist-light leading-relaxed">{{ $p.body }}</p>
       </div>
       {{ end }}
     </div>
@@ -102,12 +99,9 @@
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       {{ range $i, $s := (site.GetPage "/shows").Pages.ByWeight }}
-      <a href="{{ $s.RelPermalink }}" class="block group reveal{{ if gt $i 0 }} reveal-delay-{{ mul $i 2 }}{{ end }}">
-        <div class="w-14 h-14 flex items-center justify-center mx-auto mb-5" style="border: 1px solid rgba(212,160,23,0.2); background: rgba(74,29,150,0.15);">
-          <span style="font-size: 1.6rem;">{{ $s.Params.icon }}</span>
-        </div>
-        <h3 class="font-cormorant text-xl font-light text-white mb-3 group-hover:text-gold transition-colors">{{ $s.Title }}</h3>
-        <p class="font-inter text-sm text-mist leading-relaxed mb-3">{{ $s.Description }}</p>
+      <a href="{{ $s.RelPermalink }}" class="card-art block p-8 group reveal{{ if gt $i 0 }} reveal-delay-{{ mul $i 2 }}{{ end }}" style="--card-art: url('{{ partial "card-art-url.html" $s.Params.background }}')">
+        <h3 class="font-cormorant text-xl font-light text-gold-light mb-3 group-hover:text-gold-pale transition-colors">{{ $s.Title }}</h3>
+        <p class="font-inter text-sm text-mist-light leading-relaxed mb-3">{{ $s.Description }}</p>
         <p class="font-inter text-xs text-gold opacity-70 tracking-wide">{{ $s.Params.audience_size }} guests &middot; {{ $s.Params.duration }}</p>
       </a>
       {{ end }}

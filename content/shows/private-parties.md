@@ -1,7 +1,7 @@
 ---
 title: "Private Parties"
+background: "/images/backgrounds/private-parties.svg"
 description: "Intimate close-up mentalism and table magic for milestone celebrations and exclusive gatherings"
-icon: "🥂"
 duration: "1–3 hours"
 audience_size: "10 – 80"
 weight: 2

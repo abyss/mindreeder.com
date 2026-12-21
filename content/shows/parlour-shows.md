@@ -1,7 +1,7 @@
 ---
 title: "Parlour Shows"
+background: "/images/backgrounds/parlour-shows.svg"
 description: "Structured mentalism performances with a narrative arc, from a single centrepiece set to a complete standalone evening"
-icon: "🎭"
 duration: "15 – 75 minutes"
 audience_size: "10 – 60"
 weight: 3

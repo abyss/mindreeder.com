@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" aria-hidden="true">
+  <title>Parlour Shows</title>
+  <desc>Gold and silver theatre curtains part to reveal a single floating spark.</desc>
+  <g opacity="0.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25">
+    <g id="left-curtain" stroke="#D4A017">
+      <path d="M9 66.2 Q6 46 7 8 H60
+      M7 8 C16 30 39 36 60 8 C56 35 42 55 23 64.4
+      M47 21.07 Q40 42 20 55 M27 26.5 Q25 39 16 48
+      M15 8 Q29 28 50 8 M24.6 67 Q36 69 36 77
+      M36 77 C34 77 33 82 33 86 Q36 87 39 86 C39 82 38 77 36 77Z"/>
+      <path d="M8 66 Q15 68 24 64 L25 69 Q17 73 8 71 Z
+      M9 71.2 Q6 89 6 110 Q12 114 19 111 Q26 108 34 113 Q33 87 24 69.5
+      M19 111 Q18 95 16 83 M22 79 Q26 89 26 100"/>
+    </g>
+    <g id="right-curtain" stroke="#D3DAE9" transform="translate(120 0) scale(-1 1)">
+      <path d="M9 66.2 Q6 46 7 8 H60
+      M7 8 C16 30 39 36 60 8 C56 35 42 55 23 64.4
+      M47 21.07 Q40 42 20 55 M27 26.5 Q25 39 16 48
+      M15 8 Q29 28 50 8 M24.6 67 Q36 69 36 77
+      M36 77 C34 77 33 82 33 86 Q36 87 39 86 C39 82 38 77 36 77Z"/>
+      <path d="M8 66 Q15 68 24 64 L25 69 Q17 73 8 71 Z
+      M9 71.2 Q6 89 6 110 Q12 114 19 111 Q26 108 34 113 Q33 87 24 69.5
+      M19 111 Q18 95 16 83 M22 79 Q26 89 26 100"/>
+    </g>
+
+    <path id="spark" fill="#D4A017" opacity="0.5" d="M60 44 Q62 61 75 63 Q62 65 60 82 Q58 65 45 63 Q58 61 60 44Z"/>
+  </g>
+</svg>

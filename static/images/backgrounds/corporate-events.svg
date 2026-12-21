@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" aria-hidden="true">
+  <title>Corporate Events</title>
+  <desc>A gold lanyard holds a silver conference badge with a spark in place of a name.</desc>
+  <g opacity="0.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25">
+    <g id="lanyard" stroke="#D4A017">
+      <path d="M5 -1 C14 31 41 20 55 42 M15 -1 C25 18 46 14 60 31 M115 -1 C106 31 79 20 65 42 M105 -1 C95 18 74 14 60 31 L52.82 38.93"/>
+      <rect x="54" y="42" width="12" height="5" rx="1.5"/>
+      <path d="M57 47 V58.5 A3 3 0 0 0 63 58.5 V47"/>
+    </g>
+    <g id="badge" stroke="#D3DAE9">
+      <path d="M57 52 H22 A6 6 0 0 0 16 58 V106 A6 6 0 0 0 22 112 H98 A6 6 0 0 0 104 106 V58 A6 6 0 0 0 98 52 H63"/>
+      <path d="M57 58.5 H52 A2.2 2.2 0 0 0 52 62.9 H68 A2.2 2.2 0 0 0 68 58.5 H63"/>
+      <path d="M16 69 H104 M28 90 H41 M79 90 H92"/>
+    </g>
+    <path id="spark" fill="#D4A017" opacity="0.5" d="M60 74 Q62 88 74 90 Q62 92 60 106 Q58 92 46 90 Q58 88 60 74Z"/>
+  </g>
+</svg>

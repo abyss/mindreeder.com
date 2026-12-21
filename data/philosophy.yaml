@@ -1,12 +1,12 @@
 items:
-  - icon: "🤝"
-    title: "Human Connection"
+  - title: "Human Connection"
+    background: "/images/backgrounds/human-connection.svg"
     body: "The connection between performer and audience matters more than any single effect. Craig works to make every individual feel seen, appreciated, and part of something rare."
 
-  - icon: "🧠"
-    title: "Honest Deception"
+  - title: "Honest Deception"
+    background: "/images/backgrounds/honest-deception.svg"
     body: "You know there's misdirection, and Craig never claims otherwise. This is deception, honestly presented, so even the most ardent skeptic can enjoy the show. You walk away unable to explain what you saw."
 
-  - icon: "✨"
-    title: "Crafted Moments"
+  - title: "Crafted Moments"
+    background: "/images/backgrounds/crafted-moments.svg"
     body: "Craig plans each performance so that nothing is left to chance, from the opening line to the last effect. The goal is to hold the audience's attention from the first minute to the last, starting with curiosity and ending with something they remember."

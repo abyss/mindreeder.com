@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" aria-hidden="true">
+  <title id="title">Human Connection</title>
+  <desc>Two hands reach around a shared spark.</desc>
+  <g opacity="0.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25">
+    <path id="lower-hand" stroke="#D4A017"
+       d="M4 86 C14 79 17 67 22 55
+       C24.5 49 31 55.2 30 62
+       C28 75.6 36 82.8 51 87.33
+       C55 88.54 59 89.31 63 89
+       L77 87 Q83 86 87 84
+       L102 76 C110 72 115 77 107 83
+       L90 96 Q84 100 76 102 L51 109
+       C39 112 33 104 23 114
+       M72 87.7 L90 74 Q96 69 100 77.07
+       M61 89.1 L78 76 Q84 71 88 75.5
+       M51 87.33 L65 79 Q71 75 76 77.54"/>
+    <path id="upper-hand" stroke="#D3DAE9" transform="rotate(180 60 60)"
+       d="M4 86 C14 79 17 67 22 55
+       C24.5 49 31 55.2 30 62
+       C28 75.6 36 82.8 51 87.33
+       C55 88.54 59 89.31 63 89
+       L77 87 Q83 86 87 84
+       L102 76 C110 72 115 77 107 83
+       L90 96 Q84 100 76 102 L51 109
+       C39 112 33 104 23 114
+       M72 87.7 L90 74 Q96 69 100 77.07
+       M61 89.1 L78 76 Q84 71 88 75.5
+       M51 87.33 L65 79 Q71 75 76 77.54"/>
+    <path id="spark" fill="#D4A017" opacity="0.5" d="M60 43 Q62 58 75 60 Q62 62 60 77 Q58 62 45 60 Q58 58 60 43Z"/>
+  </g>
+</svg>

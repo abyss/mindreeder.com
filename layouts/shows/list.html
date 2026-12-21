@@ -23,17 +23,14 @@
   <div class="max-w-7xl mx-auto">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       {{ range .Pages }}
-      <article class="card-dark group overflow-hidden reveal">
+      <article class="card-art group overflow-hidden reveal" style="--card-art: url('{{ partial "card-art-url.html" .Params.background }}')">
         <div class="p-10">
-          <!-- Icon -->
-          <div class="show-icon mb-6">{{ with .Params.icon }}{{ . }}{{ else }}✦{{ end }}</div>
-
-          <h2 class="font-cormorant text-3xl font-light text-white mb-3 group-hover:text-gold-light transition-colors duration-300">
+          <h2 class="font-cormorant text-3xl font-light text-gold-light mb-3 group-hover:text-gold-pale transition-colors duration-300">
             {{ .Title }}
           </h2>
 
           {{ with .Description }}
-          <p class="font-inter text-sm text-mist leading-relaxed mb-6">{{ . }}</p>
+          <p class="font-inter text-sm text-mist-light leading-relaxed mb-6">{{ . }}</p>
           {{ end }}
 
           <!-- Meta row -->

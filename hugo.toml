@@ -58,3 +58,9 @@ enableRobotsTXT = true
 [permalinks]
   journal = "/journal/:slug/"
   shows = "/shows/:slug/"
+
+# Rebuild the CSS when a file Tailwind scans for class names, or its config, changes
+[build]
+  [[build.cachebusters]]
+    source = '(layouts|content|assets|static)/.*|(postcss|tailwind)\.config\.js'
+    target = 'css'

@@ -10,7 +10,6 @@
         {{ partial "icons/arrow-left" (dict "class" "w-3.5 h-3.5") }}
         {{ hugo.Data.ui.nav_show_entry_back }}
       </a>
-      <div class="show-icon mb-6 reveal reveal-delay-1">{{ with .Params.icon }}{{ . }}{{ else }}✦{{ end }}</div>
       <h1 class="font-cormorant font-light text-white mb-4 reveal reveal-delay-2" style="font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1;">
         {{ .Title }}
       </h1>

@@ -164,6 +164,14 @@
     opacity: 1;
   }
 
+  /* ── Card background art (set --card-art per element) ── */
+  .card-art {
+    background-image: var(--card-art);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+
   /* ── Section labels ── */
   .section-label {
     @apply font-inter text-xs tracking-[0.25em] uppercase;
@@ -434,18 +442,6 @@
     fill: currentColor;
     width: 100%;
     height: 100%;
-  }
-
-  /* ── Show icon container ── */
-  .show-icon {
-    width: 52px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, rgba(74,29,150,0.4), rgba(74,29,150,0.15));
-    border: 1px solid rgba(74,29,150,0.4);
-    font-size: 1.5rem;
   }
 
   /* ── Mobile menu ── */
