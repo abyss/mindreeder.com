@@ -32,7 +32,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        cormorant: ["Cormorant Garant", "Georgia", "serif"],
+        cormorant: ["Georgia", "Gelasio", "serif"],
         inter: ["Inter", "system-ui", "sans-serif"],
       },
       fontSize: {
