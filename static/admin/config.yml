@@ -107,10 +107,6 @@ collections:
           - label: Philosophy Heading
             name: philosophy_heading
             widget: string
-          - label: Closing Quote
-            name: closing_quote
-            widget: text
-            hint: Attributed to Victor — shown at the bottom of the page
           - label: Biography
             name: body
             widget: markdown
