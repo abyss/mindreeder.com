@@ -1,7 +1,7 @@
 {{ define "main" }}
 
 <!-- ── HERO ── -->
-<section class="relative min-h-screen pt-20 flex flex-col items-center justify-center overflow-hidden" style="background: #0a0a0f;">
+<section class="relative min-h-svh py-20 flex flex-col items-center justify-center overflow-hidden" style="background: #0a0a0f;">
   <div class="stars-bg"></div>
   <div class="hero-glow"></div>
 
@@ -35,17 +35,17 @@
       <a href="/contact/" class="btn-primary">{{ hugo.Data.ui.cta_home_book }}</a>
       <a href="/shows/" class="btn-outline">{{ hugo.Data.ui.cta_home_shows }}</a>
     </div>
+  </div>
 
-    <!-- Scroll indicator -->
-    <div class="mt-20 opacity-0 animate-fade-in" style="animation-delay: 1.4s; animation-fill-mode: forwards;">
-      <div class="hero-line animate-float"></div>
-      <p class="font-inter text-xs tracking-[0.3em] uppercase mt-4" style="color: rgba(212,160,23,0.45);">Scroll</p>
-    </div>
+  <!-- Scroll indicator (out of the flow, so the text above centers on the screen; hidden on short screens, where they would overlap) -->
+  <div class="absolute inset-x-0 bottom-12 text-center opacity-0 animate-fade-in [@media(max-height:680px)]:hidden" style="animation-delay: 1.4s; animation-fill-mode: forwards;">
+    <div class="hero-line animate-float"></div>
+    <p class="font-inter text-xs tracking-[0.3em] uppercase mt-4" style="color: rgba(212,160,23,0.45);">Scroll</p>
   </div>
 </section>
 
 <!-- ── INTRO ── -->
-<section class="relative py-28 px-6 overflow-hidden">
+<section class="relative pb-28 px-6 overflow-hidden">
   <div class="max-w-4xl mx-auto text-center">
     <p class="section-label mb-6 reveal">{{ .Params.intro_label }}</p>
     <h2 class="font-cormorant font-light text-white mb-8 reveal reveal-delay-1" style="font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.1;">
@@ -67,7 +67,7 @@
 </section>
 
 <!-- ── SHOWS TEASER ── -->
-<section class="py-24 px-6" style="background: var(--bg-surface);">
+<section class="section-fade py-24 px-6">
   <div class="max-w-7xl mx-auto">
     <div class="text-center mb-16">
       <p class="section-label mb-4 reveal">{{ .Params.shows_section_label }}</p>
@@ -150,9 +150,8 @@
 {{ end }}
 
 <!-- ── CTA ── -->
-<section class="py-28 px-6 relative overflow-hidden" style="background: var(--bg-surface);">
-  <div class="divider-gold absolute top-0 left-0 right-0"></div>
-  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 50% 80% at 50% 100%, rgba(212,160,23,0.06) 0%, transparent 70%);"></div>
+<section class="py-28 px-6 relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(212,160,23,0.06) 0%, transparent 70%);"></div>
 
   <div class="max-w-3xl mx-auto text-center relative z-10">
     {{ with .Site.GetPage "/chunks/cta-availability" }}
@@ -169,7 +168,6 @@
       <a href="/about/" class="btn-outline">Learn more</a>
     </div>
   </div>
-  <div class="divider-gold absolute bottom-0 left-0 right-0"></div>
 </section>
 
 {{ end }}

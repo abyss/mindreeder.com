@@ -2,9 +2,9 @@
 
 <article>
   <!-- Hero -->
-  <section class="relative pt-40 pb-16 px-6 overflow-hidden">
+  <section class="relative pt-40 pb-8 px-6 overflow-hidden">
     <div class="stars-bg"></div>
-    <div class="absolute inset-0" style="background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(74,29,150,0.2) 0%, transparent 70%);"></div>
+    <div class="hero-glow"></div>
     <div class="max-w-4xl mx-auto relative z-10">
       <a href="/shows/" class="inline-flex items-center gap-2 font-inter text-xs tracking-widest uppercase text-mist hover:text-gold-light transition-colors duration-200 mb-8 reveal">
         {{ partial "icons/arrow-left" (dict "class" "w-3.5 h-3.5") }}
@@ -20,7 +20,7 @@
   </section>
 
   <!-- Details bar -->
-  <div class="py-6 px-6" style="background: var(--bg-surface); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05);">
+  <div class="px-6">
     <div class="max-w-4xl mx-auto flex flex-wrap gap-10">
       {{ with .Params.duration }}
       <div>
@@ -38,12 +38,12 @@
   </div>
 
   <!-- Content -->
-  <section class="py-16 px-6">
-    <div class="max-w-3xl mx-auto">
-      <div class="prose-performer">
+  <section class="pt-12 pb-28 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="prose-performer max-w-3xl">
         {{ .Content }}
       </div>
-      <div class="mt-12 pt-10" style="border-top: 1px solid rgba(255,255,255,0.06);">
+      <div class="mt-12">
         <a href="/contact/" class="btn-primary mr-4">{{ hugo.Data.ui.cta_show_book }}</a>
         <a href="/shows/" class="btn-ghost">{{ hugo.Data.ui.nav_show_all }}</a>
       </div>

@@ -79,6 +79,11 @@
     background: linear-gradient(90deg, transparent, rgba(212,160,23,0.4), transparent);
   }
 
+  /* Lighter section background that fades into the page color at both ends */
+  .section-fade {
+    background: linear-gradient(180deg, transparent, var(--bg-surface) 35%, var(--bg-surface) 65%, transparent);
+  }
+
   .ornament {
     @apply flex items-center gap-4 justify-center;
   }
@@ -243,9 +248,9 @@
   /* ── Hero specific ── */
   .hero-glow {
     position: absolute;
-    top: 20%;
+    top: 50%;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
     width: 600px;
     height: 400px;
     background: radial-gradient(ellipse, rgba(74,29,150,0.35) 0%, rgba(74,29,150,0.1) 40%, transparent 70%);
@@ -397,6 +402,7 @@
     background: rgba(15,15,26,0.8);
     border: 1px solid rgba(255,255,255,0.08);
     color: var(--mist-light);
+    color-scheme: dark; /* light browser icons, such as the date picker */
     outline: none;
   }
   .input-dark::placeholder {

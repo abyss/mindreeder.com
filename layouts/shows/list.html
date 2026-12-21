@@ -1,9 +1,9 @@
 {{ define "main" }}
 
 <!-- Hero -->
-<section class="relative pt-40 pb-20 px-6 overflow-hidden">
+<section class="relative pt-40 pb-12 px-6 overflow-hidden">
   <div class="stars-bg"></div>
-  <div class="absolute inset-0" style="background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(74,29,150,0.2) 0%, transparent 70%);"></div>
+  <div class="hero-glow"></div>
   <div class="max-w-4xl mx-auto relative z-10 text-center">
     <p class="section-label mb-5 reveal">{{ .Params.section_label }}</p>
     <h1 class="font-cormorant font-light text-white mb-4 reveal reveal-delay-1" style="font-size: clamp(3rem, 7vw, 5rem); line-height: 0.95;">
@@ -19,7 +19,7 @@
 </section>
 
 <!-- Shows grid -->
-<section class="py-20 px-6">
+<section class="pt-4 pb-20 px-6">
   <div class="max-w-7xl mx-auto">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       {{ range .Pages }}
@@ -64,12 +64,12 @@
 </section>
 
 <!-- CTA -->
-<section class="py-24 px-6 text-center" style="background: var(--bg-surface);">
-  <div class="divider-gold mb-0"></div>
-  <div class="max-w-2xl mx-auto py-16">
+<section class="relative py-28 px-6 text-center overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(212,160,23,0.06) 0%, transparent 70%);"></div>
+  <div class="max-w-2xl mx-auto relative z-10">
     {{ with .Site.GetPage "/chunks/bespoke-body" }}
     <p class="section-label mb-4 reveal">{{ .Title }}</p>
-    <h2 class="font-cormorant font-light text-white mb-6 reveal reveal-delay-1" style="font-size: clamp(2rem, 4vw, 3rem);">
+    <h2 class="font-cormorant font-light text-white text-balance mb-6 reveal reveal-delay-1" style="font-size: clamp(2rem, 4vw, 3rem);">
       {{ .Params.heading }}
     </h2>
     <div class="font-inter text-sm text-mist mb-8 reveal reveal-delay-2">
@@ -78,7 +78,6 @@
     {{ end }}
     <a href="/contact/" class="btn-primary reveal reveal-delay-3">{{ hugo.Data.ui.cta_shows_bespoke }}</a>
   </div>
-  <div class="divider-gold"></div>
 </section>
 
 {{ end }}
