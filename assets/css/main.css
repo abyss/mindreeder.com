@@ -457,11 +457,13 @@
     backdrop-filter: blur(20px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.4s ease;
+    visibility: hidden; /* keeps the links of the closed menu out of the tab order */
+    transition: opacity 0.4s ease, visibility 0.4s;
   }
   .mobile-menu.open {
     opacity: 1;
     pointer-events: auto;
+    visibility: visible;
   }
 }
 
