@@ -18,7 +18,7 @@ Page text is in `content/`, lists and short labels are in `data/`, and site sett
 | `content/chunks/cta-availability.md` | Booking call at the end of the home page | `heading_em: "unforgettable?"` |
 | `content/chunks/bespoke-body.md` | Custom-show text on the Shows page | `heading: "Don't see what you're looking for?"` |
 | `content/chunks/lead-time.md` | Booking lead time on the Contact page | `title: "Booking Lead Time"` |
-| `content/journal/_index.md` | Journal title and subtitle. The journal has no posts and is not in the menu | `title: "The Journal"` |
+| `content/journal/_index.md` | Journal title and subtitle. Not published. See [Journal](#journal) | `title: "The Journal"` |
 
 A show:
 
@@ -35,6 +35,24 @@ weight: 3
 ## The Parlour Show
 
 Text of the show page.
+```
+
+### Journal
+
+The journal is off. To turn it on:
+
+1. Remove the `build` block from `content/journal/_index.md`.
+2. Uncomment the Journal entry under `[menu]` in `hugo.toml`.
+3. Add posts as `content/journal/<name>.md`.
+
+```markdown
+---
+title: "Post title"
+date: 2027-01-15
+description: "One line for the journal list"
+---
+
+Text of the post.
 ```
 
 ### Data

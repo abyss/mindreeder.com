@@ -4,6 +4,7 @@ title = "Craig Reeder"
 # Set to true in production (requires git history); keep false for non-git local dev
 enableGitInfo = false
 enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
 
 [minify]
   minifyOutput = true
