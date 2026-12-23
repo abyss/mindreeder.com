@@ -474,3 +474,19 @@
     font-style: italic;
   }
 }
+
+/* No motion. Content that waits for an animation or a scroll reveal shows at once. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal,
+  .opacity-0.animate-fade-in {
+    opacity: 1;
+    transform: none;
+  }
+}
