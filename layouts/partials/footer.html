@@ -15,7 +15,7 @@
         <!-- Social links -->
         <div class="flex items-center gap-4">
           {{ range hugo.Data.social.items }}
-          {{ $icon := resources.GetRemote (printf "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/%s.svg" .name) }}
+          {{ $icon := resources.Get (printf "icons/%s.svg" .name) }}
           <a href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .name }}"
              class="w-9 h-9 flex items-center justify-center border transition-all duration-300 hover:border-gold-light hover:text-gold-light text-mist"
              style="border-color: rgba(255,255,255,0.12);">

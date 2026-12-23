@@ -63,7 +63,7 @@ Text of the post.
 | `data/ui.yaml` | Button and link labels |
 | `data/philosophy.yaml` | Philosophy cards |
 | `data/testimonials.yaml` | Testimonials. If the list has entries, they replace the philosophy cards on the home page |
-| `data/social.yaml` | Footer social links. `name` is a [Simple Icons](https://simpleicons.org/) name, and the build downloads the icon |
+| `data/social.yaml` | Footer social links. `name` matches an SVG file in `assets/icons/` |
 
 ```yaml
 # data/site.yaml
@@ -92,6 +92,8 @@ items:
     name: "Full Name"
     role: "Title or Event"
 ```
+
+To add an icon, save its SVG from [Simple Icons](https://simpleicons.org/) as `assets/icons/<name>.svg`. A missing file leaves the link empty.
 
 ```yaml
 # data/social.yaml
