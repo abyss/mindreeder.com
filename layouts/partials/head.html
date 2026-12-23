@@ -12,11 +12,18 @@
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
+{{ $ogImage := "og-image.png" | absURL }}
+{{ $ogImageAlt := printf "%s %s %s — %s" hugo.Data.site.first_name hugo.Data.site.performing_name hugo.Data.site.last_name hugo.Data.site.header_subtitle }}
+<meta property="og:image" content="{{ $ogImage }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $ogImageAlt }}">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }} — {{ hugo.Data.site.header_subtitle }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}">
 <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
 
 <!-- Canonical -->
 <link rel="canonical" href="{{ .Permalink }}">
