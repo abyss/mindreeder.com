@@ -77,8 +77,8 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {{ range first 3 (sort (.Site.GetPage "/shows").RegularPages "Params.weight") }}
-      <article class="card-art p-8 reveal{{ if gt .Params.weight 1 }} reveal-delay-{{ sub .Params.weight 1 }}{{ end }}" style="--card-art: url('{{ partial "card-art-url.html" .Params.background }}')">
+      {{ range first 3 (sort (.Site.GetPage "/shows").RegularPages "Weight") }}
+      <article class="card-art p-8 reveal{{ if gt .Weight 1 }} reveal-delay-{{ sub .Weight 1 }}{{ end }}" style="--card-art: url('{{ partial "card-art-url.html" .Params.background }}')">
         <h3 class="font-cormorant text-2xl font-light text-gold-light mb-3">{{ .Title }}</h3>
         {{ with .Description }}
         <p class="font-inter text-sm text-mist-light leading-relaxed mb-6">{{ . }}</p>
