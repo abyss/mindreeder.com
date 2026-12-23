@@ -17,5 +17,10 @@ empty_state: "No posts yet. Check back soon."
 nav_journal_entry_section: "The Journal"
 nav_journal_entry_back: "Back to Journal"
 
+# ── Not found ──
+not_found_heading: "Page not found"
+not_found_text: "There is nothing at this address."
+cta_not_found: "Back to Home"
+
 # ── Shared ──
 cta_book: "Book Craig"
